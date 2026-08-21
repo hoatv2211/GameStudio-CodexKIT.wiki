@@ -13,15 +13,17 @@ complete it. Selecting a specialist never grants additional mutation authority.
 ## Contents
 
 1. [Quick start](#quick-start)
-2. [Prompt templates](#prompt-templates)
-3. [Evidence and risk model](#evidence-and-risk-model)
-4. [All 49 skills](#all-49-skills)
-5. [All 24 agent roles](#all-24-agent-roles)
-6. [Multi-agent orchestration](#multi-agent-orchestration)
-7. [End-to-end examples](#end-to-end-examples)
-8. [Installation and project activation](#installation-and-project-activation)
-9. [Result acceptance checklist](#result-acceptance-checklist)
-10. [Canonical sources](#canonical-sources)
+2. [Golden Paths and role-first routing](#golden-paths-and-role-first-routing)
+3. [Prompt templates](#prompt-templates)
+4. [Evidence and risk model](#evidence-and-risk-model)
+5. [All 49 skills](#all-49-skills)
+6. [All 24 agent roles](#all-24-agent-roles)
+7. [Multi-agent orchestration](#multi-agent-orchestration)
+8. [End-to-end examples](#end-to-end-examples)
+9. [Installation and project activation](#installation-and-project-activation)
+10. [Result acceptance checklist](#result-acceptance-checklist)
+11. [Publishing to GitHub Wiki](#publishing-to-github-wiki)
+12. [Canonical sources](#canonical-sources)
 
 ## Quick start
 
@@ -59,6 +61,40 @@ until the root cause is supported by evidence.
 In Codex, use `@game-studio-codex-kit` when you want an explicit plugin route.
 If your client exposes a skill picker, you may select the skill directly.
 Otherwise, naming the skill in plain text is sufficient.
+
+## Golden Paths and role-first routing
+
+The public router organizes common Unity and MMORPG work into eight Golden
+Path families. Each family routes to canonical workflows; it does not create a
+second workflow authority.
+
+| Golden Path | Typical canonical workflows |
+|---|---|
+| Project adoption and routing | `studio-project-intake`, `studio-workspace-routing`, `studio-project-scaffold` |
+| Local environment recovery | `multi-service-local-environment-doctor` |
+| Unity client entry recovery | `unity-client-offline-debugging` |
+| C++ server failure recovery | `cpp-server-crash-triage`, `mmorpg-packet-protocol-review` |
+| Unity UI and localization | `unity-ui-rendering-debugging`, `localization-authority-audit` |
+| Unity build and asset integrity | `unity-batchmode-build-verification`, `unity-asset-guid-meta-audit` |
+| Lua contract and server authority | `lua-client-server-contract-audit`, `network-authority-and-exploit-review` |
+| Data and live release safety | `game-database-migration-safety`, `save-data-schema-migration`, `release-candidate-preflight`, `liveops-incident-response` |
+
+State the studio role and required outcome when you want role-first routing.
+The router maps requests to the public intents **Diagnose**, **Verify**, **Plan
+Change**, **Ship**, and **Handle Incident**.
+
+| Role and outcome | Example request |
+|---|---|
+| Developer · Diagnose | "As a Developer, diagnose why this Unity client cannot enter offline mode." |
+| QA · Verify | "As QA, verify this local multi-service environment, including server, service, and database context." |
+| Producer · Plan Change | "As a Producer, plan repository adoption and show the proposed route without writing files." |
+| LiveOps · Handle Incident | "As LiveOps, handle this C++ server crash incident and preserve the build-bound diagnostic evidence." |
+
+The report-only router may return `READY`, `AMBIGUOUS`, or `BLOCKED`. These are
+planning states, never runtime `PASS` verdicts. `READY` grants no execution or
+mutation authority. Basic mode asks one focused question when the best route is
+ambiguous; Advanced mode may select a reported candidate with `--workflow`.
+Neither mode weakens evidence, review, backup, approval, or restore gates.
 
 ## Prompt templates
 
@@ -491,6 +527,18 @@ Open `/plugins`, select the **MOStudio Kit** marketplace, install the plugin,
 and start a new session. In Codex App, open Plugins from Codex and follow the
 same flow.
 
+Upgrade the marketplace snapshot before reviewing and reinstalling an updated
+plugin, or remove it after uninstalling MOStudio Kit from `/plugins`:
+
+```bash
+codex plugin marketplace upgrade gamestudio-codex-kit
+codex plugin marketplace remove gamestudio-codex-kit
+```
+
+The repository root is the plugin package. `.codex-plugin/plugin.json` exposes
+the canonical skills directly, while `.claude-plugin/marketplace.json` provides
+the GitHub marketplace compatibility path.
+
 ### Hermes Agent
 
 ```bash
@@ -554,6 +602,25 @@ return BLOCKED when a required runner is unavailable.
 Do not ask a verifier to “fix it if tests fail”; return the finding to the
 writer. Do not assign the same prefab, scene, registry, or file to two agents.
 Do not use `review-swarm` instead of debugging when no stable change set exists.
+
+## Publishing to GitHub Wiki
+
+GitHub Wiki is a separate Git repository. Pushing this file to the main
+`GameStudio-CodexKIT` repository makes the source available under `docs/`, but
+does **not** publish or update a Wiki page.
+
+After the main-repository change has been reviewed, clone the Wiki repository
+from a common parent directory and copy this guide into the recommended page
+name:
+
+```powershell
+git clone https://github.com/hoatv2211/GameStudio-CodexKIT.wiki.git
+Copy-Item .\GameStudio-CodexKIT\docs\wiki-skill-agent-user-guide.md .\GameStudio-CodexKIT.wiki\Skill-and-Agent-User-Guide.md
+```
+
+Review the Wiki-repository diff before committing or pushing it. Wiki
+publication is a separate human-authorized action; this repository does not
+auto-publish the page through GitHub Actions.
 
 ## Canonical sources
 
